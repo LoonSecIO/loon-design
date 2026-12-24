@@ -1,0 +1,95 @@
+/* LoonSec feedback patterns: the three rules in guide/principles.md, as plain CSS.
+   Load tokens.css first. The host sets attributes and nothing here needs an inline style,
+   so it runs under a strict Content-Security-Policy. Markup is in guide/patterns.md. */
+
+/* ---- Rule 2: every button answers. Rest, pressed, working, done, failed. ---- */
+
+.loon-button {
+  display: inline-grid;
+  align-items: center;
+  justify-items: center;
+  min-height: var(--loon-control-default);
+  padding: 0 var(--loon-space-4);
+  border: 1.5px solid transparent;
+  border-radius: var(--loon-radius-control);
+  background: var(--loon-action);
+  color: var(--loon-action-text);
+  font: 600 var(--loon-text-dense) / 1.2 var(--loon-font-body);
+  cursor: pointer;
+  transition: transform var(--loon-motion-press) var(--loon-motion-ease),
+              background-color var(--loon-motion-press) var(--loon-motion-ease);
+}
+.loon-button:hover { background: color-mix(in srgb, var(--loon-action) 86%, var(--loon-text)); }
+/* Pressed: the control sinks and its fill deepens, with no request needed to show it. */
+.loon-button:active { transform: translate(1px, 2px); background: color-mix(in srgb, var(--loon-action) 72%, var(--loon-text)); }
+.loon-button:focus-visible { outline: 3px solid var(--loon-focus); outline-offset: 3px; }
+@media (pointer: coarse) { .loon-button { min-height: var(--loon-control-touch); } }
+
+/* One label per state, stacked in the same cell: the button is as wide as its widest
+   label, so nothing beside it moves when the label changes. */
+.loon-button > [data-loon-when] { grid-area: 1 / 1; display: inline-flex; align-items: center; gap: var(--loon-space-2); visibility: hidden; }
+.loon-button:not([data-loon-state]) > [data-loon-when="rest"],
+.loon-button[data-loon-state="rest"] > [data-loon-when="rest"],
+.loon-button[data-loon-state="working"] > [data-loon-when="working"],
+.loon-button[data-loon-state="done"] > [data-loon-when="done"],
+.loon-button[data-loon-state="failed"] > [data-loon-when="failed"] { visibility: visible; }
+
+/* Working: the rest label holds for time.quiet and only then gives way, so an action
+   that finishes fast never flashes "Saving…". */
+.loon-button[data-loon-state="working"] { cursor: progress; }
+.loon-button[data-loon-state="working"]:active { transform: none; }
+.loon-button[data-loon-state="working"] > [data-loon-when="rest"] { animation: loon-shown 0s linear var(--loon-time-quiet) backwards; }
+.loon-button[data-loon-state="working"] > [data-loon-when="working"] { animation: loon-hidden 0s linear var(--loon-time-quiet) backwards; }
+.loon-button[data-loon-state="failed"] { background: var(--loon-danger-surface); color: var(--loon-danger); border-color: var(--loon-danger); }
+
+/* Unavailable without fading: the text stays readable, and the reason goes beside it. */
+.loon-button:disabled,
+.loon-button[aria-disabled="true"]:not([data-loon-state="working"]) {
+  background: var(--loon-surface-raised);
+  color: var(--loon-text-secondary);
+  border: 1.5px dashed var(--loon-border);
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* The result line beside a control. Mount it empty with role="status", so the answer is
+   announced when it arrives and the space for it is already there. */
+.loon-result { min-height: 1.5em; margin: var(--loon-space-2) 0 0; color: var(--loon-text-secondary); font: var(--loon-text-dense) / 1.5 var(--loon-font-body); }
+.loon-result[data-loon-state="failed"] { color: var(--loon-accent-red-text); }
+
+/* ---- Rule 3: past half a second, comfort the wait. ---- */
+
+/* The indicator. Use the working loon (<img class="loon-wait" src="loon-working-small.svg"
+   alt="">), or an empty <span class="loon-wait" aria-hidden="true"> for a plain ring. */
+.loon-wait { display: inline-block; width: 1.25em; height: 1.25em; flex: none; vertical-align: -0.25em; }
+span.loon-wait { box-sizing: border-box; border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: loon-turn 0.9s linear infinite; }
+
+/* The ladder. Put every rung in the region that waits and mark the region aria-busy.
+   Each rung holds its place from the start and shows when its threshold passes: quiet
+   until time.quiet, fully there by time.comfort, then words, a measure and a release. */
+[data-loon-after] { display: none; --loon-after: var(--loon-time-quiet); }
+[data-loon-after="explain"] { --loon-after: var(--loon-time-explain); }
+[data-loon-after="measure"] { --loon-after: var(--loon-time-measure); }
+[data-loon-after="release"] { --loon-after: var(--loon-time-release); }
+[aria-busy="true"] > [data-loon-after] {
+  display: revert;
+  animation: loon-hidden 0s linear var(--loon-after) backwards,
+             loon-appear var(--loon-motion-change) var(--loon-motion-ease) var(--loon-after) backwards;
+}
+/* A wait the product knows will be long opens on the rung it will reach. */
+[aria-busy="true"][data-loon-expect="explain"] > [data-loon-after="explain"],
+[aria-busy="true"][data-loon-expect="measure"] > :is([data-loon-after="explain"], [data-loon-after="measure"]),
+[aria-busy="true"][data-loon-expect="release"] > [data-loon-after] { --loon-after: var(--loon-time-quiet); }
+
+@keyframes loon-shown { from { visibility: visible; } }
+@keyframes loon-hidden { from { visibility: hidden; } }
+@keyframes loon-appear { from { opacity: 0; } }
+@keyframes loon-turn { to { transform: rotate(1turn); } }
+
+/* Reduced motion: the thresholds still hold and the words carry the state. */
+@media (prefers-reduced-motion: reduce) {
+  .loon-button { transition: none; }
+  .loon-button:active { transform: none; }
+  span.loon-wait { animation: none; }
+  [aria-busy="true"] > [data-loon-after] { animation: loon-hidden 0s linear var(--loon-after) backwards; }
+}

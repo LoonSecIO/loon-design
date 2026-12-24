@@ -1,0 +1,24 @@
+/* Page furniture for the example only. The patterns themselves are in patterns/feedback.css. */
+body { margin: 0; padding: var(--loon-space-8) var(--loon-space-6); background: var(--loon-surface); color: var(--loon-text); font: var(--loon-text-body) / 1.6 var(--loon-font-body); }
+header, main { max-width: 760px; margin: 0 auto; }
+h1, h2 { font-family: var(--loon-font-display); line-height: 1.15; }
+h1 { font-size: var(--loon-text-display); margin: 0 0 var(--loon-space-2); }
+h2 { font-size: var(--loon-text-title); margin: 0 0 var(--loon-space-2); }
+a { color: var(--loon-text); }
+code { font: var(--loon-text-dense) var(--loon-font-mono); }
+section { margin-top: var(--loon-space-8); padding: var(--loon-space-6); background: var(--loon-surface-raised); border: 1px solid var(--loon-border); border-radius: var(--loon-radius-panel); box-shadow: var(--loon-shadow-card) var(--loon-shadow-color); }
+.row { display: flex; flex-wrap: wrap; gap: var(--loon-space-3); align-items: center; }
+form { display: flex; flex-wrap: wrap; gap: var(--loon-space-4); align-items: center; }
+details { flex-basis: 100%; }
+details label { display: block; margin-top: var(--loon-space-3); }
+select, input[type="text"] { min-height: var(--loon-control-compact); padding: 0 var(--loon-space-2); border: 1px solid var(--loon-border); border-radius: var(--loon-radius-control); background: var(--loon-surface); color: var(--loon-text); font: inherit; }
+a:focus-visible, select:focus-visible, input:focus-visible, summary:focus-visible { outline: 3px solid var(--loon-focus); outline-offset: 3px; }
+summary { cursor: pointer; }
+summary:active { color: var(--loon-text-secondary); }
+.hint { margin: var(--loon-space-2) 0 0; color: var(--loon-text-secondary); font-size: var(--loon-text-dense); }
+/* The region holds room for every rung, so nothing below it moves when a wait starts. */
+.panel { margin-top: var(--loon-space-4); padding: var(--loon-space-4); min-height: 15em; border: 1px dashed var(--loon-border); border-radius: var(--loon-radius-control); }
+.panel p { margin: var(--loon-space-2) 0 0; }
+.panel img.loon-wait { width: 40px; height: 40px; }
+.on-dark, [data-loon-theme="dark"] .on-light { display: none !important; }
+[data-loon-theme="dark"] .on-dark { display: revert !important; }

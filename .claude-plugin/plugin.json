@@ -1,0 +1,10 @@
+{
+  "name": "loon-design",
+  "version": "0.4.0",
+  "description": "LoonSec design foundations for Claude Code: a skill and a subagent that critique an interface against the design principles and measure it against three countable rules.",
+  "author": { "name": "LoonSec" },
+  "homepage": "https://github.com/LoonSecIO/loon-design",
+  "repository": "https://github.com/LoonSecIO/loon-design",
+  "license": "MIT",
+  "keywords": ["design", "ui", "ux", "accessibility", "review"]
+}

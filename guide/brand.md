@@ -1,6 +1,6 @@
 # One LoonSec. Wherever it shows up.
 
-Brand foundations · v0.3.0
+Brand foundations · v0.4.0
 
 LoonSec is built in Minnesota for people who manage Apple devices and have to answer for them. The identity takes its character from the lake, the loon, and clear, practical language. Use this guide when building an integration, writing about a product, or designing a new surface.
 
@@ -71,7 +71,7 @@ Every file except the lake has a `-reversed` twin for dark surfaces. The lake ke
 
 - **Motion means working.** Stop it when the work ends. A finished, empty, failed or stale state never shows a moving loon, and the loon never loops as decoration in a header, footer or hero.
 - **Pair it with words.** "Reading the observation ledger…" is the status. To assistive technology the loon is decoration: `alt=""` on an image, `aria-hidden="true"` inline.
-- **Let quick answers stay quiet.** Show the loon only once a wait passes about 300 ms, so a fast response never flashes it. The files start at rest and fully visible, so they also work as still images.
+- **Let quick answers stay quiet, and slow ones never go unanswered.** Show the loon only once a wait passes 300 ms (`time.quiet`), so a fast response never flashes it, and have it fully there by 500 ms (`time.comfort`). Longer waits add words, then a measure, then a release; see Rule 3 in [the principles](https://github.com/LoonSecIO/loon-design/blob/main/guide/principles.md). The files start at rest and fully visible, so they also work as still images.
 - **Honor reduced motion.** Every file stands still under `prefers-reduced-motion: reduce`, and the words carry the state.
 - **Keep the play to waiting.** The dive is lighthearted. It never sits beside a failure or a security finding.
 - **The mark's rules still apply.** Keep its clear space, and below 32 px use the small loon.
@@ -106,7 +106,7 @@ When the work has a count, show the count. The small loon swims along a waterlin
 @media (prefers-reduced-motion: reduce) { .loon-swim img { transition: none; } }
 ```
 
-Use the reversed small loon on dark surfaces. When the count completes, show the finished state in its place; the loon doesn't keep beating at 100%.
+Use the reversed small loon on dark surfaces. When the count completes, show the finished state in its place; the loon doesn't keep beating at 100%. Under a Content-Security-Policy that refuses inline styles, set `--done` from script with `style.setProperty` instead of a `style` attribute.
 
 Regenerate the motion files with `python3 tools/motion.py` after any change to the supplied artwork. The tests hold every path in them to the originals.
 
