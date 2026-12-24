@@ -29,7 +29,7 @@ To see the patterns working, build, serve the repository root with `python3 -m h
 
 ## Consumers
 
-Marketing publishes the guide at `/brand/` from a pinned revision of this repository. Its sync tool copies a reviewed checkout into the site; builds and visitors need no GitHub access. Do not hand-edit the vendored guide or assets. Updating the pin is a marketing pull request. Code samples in the guide are kept to 80 characters a line, which is still wider than a phone, so a page that shows the guide lets each sample scroll inside its own box (`overflow-x: auto` on `pre`).
+Marketing publishes the guide at `/brand/` from a pinned revision of this repository. Its sync tool copies a reviewed checkout into the site; builds and visitors need no GitHub access. Do not hand-edit the vendored guide or assets. Updating the pin is a marketing pull request. Code samples in the guide are kept to 80 characters a line, which is still wider than a phone, so a page that shows the guide has to keep them inside its column. Wrap them (`white-space: pre-wrap; overflow-wrap: anywhere` on `pre`). A sample that scrolls inside its own box instead needs a tab stop and a label on that box: a scrolling region the keyboard cannot reach fails an accessibility audit.
 
 Web products can consume generated CSS and the feedback patterns; native apps take `LoonTokens.swift`, map its semantic colors to native dynamic colors, and use platform controls. No React dependency is required. Pin a release or commit rather than pulling `main` at build time. Adopting these foundations in existing products is separate work.
 
