@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en" data-loon-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The three rules, working · LoonSec design foundations</title>
+  <!-- Run `python3 tools/build.py`, then serve the repository root: python3 -m http.server -->
+  <link rel="stylesheet" href="../dist/tokens.css">
+  <link rel="stylesheet" href="../patterns/feedback.css">
+  <link rel="stylesheet" href="rules.css">
+  <script type="module" src="rules.js"></script>
+</head>
+<body>
+  <header>
+    <h1>The three rules, working</h1>
+    <p>Each panel is one rule from <a href="../guide/principles.md">the principles</a>, built from <code>patterns/feedback.css</code> and <code>patterns/feedback.js</code>.</p>
+    <button class="loon-button" id="theme" type="button"><span data-loon-when="rest">Use the dark theme</span></button>
+  </header>
+
+  <main>
+    <section aria-labelledby="r1">
+      <h2 id="r1">Rule 1: four choices, then an answer</h2>
+      <p>Each filter answers with the count before the next one is asked for.</p>
+      <form id="filters">
+        <label>Site <select name="site"><option value="">Any site</option><option>Duluth</option><option>Ely</option><option>Bemidji</option></select></label>
+        <label>macOS <select name="os"><option value="">Any version</option><option>26</option><option>15</option><option>14</option></select></label>
+        <label><input type="checkbox" name="stale"> Not seen in 30 days</label>
+        <label><input type="checkbox" name="unpatched"> Has an open patch</label>
+        <details>
+          <summary>More filters <span id="more-count">(0)</span></summary>
+          <label>Model contains <input type="text" name="model" autocomplete="off"></label>
+          <label>Serial starts with <input type="text" name="serial" autocomplete="off"></label>
+        </details>
+      </form>
+      <p class="loon-result" id="count" role="status">14,000 of 14,000 Macs</p>
+    </section>
+
+    <section aria-labelledby="r2">
+      <h2 id="r2">Rule 2: every button answers</h2>
+      <p>Pressed at once, working once the action runs past 300 ms, then done or failed in words.</p>
+      <div class="row">
+        <button class="loon-button" type="button" data-save="200">
+          <span data-loon-when="rest">Save (fast)</span>
+          <span data-loon-when="working"><span class="loon-wait" aria-hidden="true"></span>Saving…</span>
+          <span data-loon-when="done">Saved</span>
+          <span data-loon-when="failed">Not saved</span>
+        </button>
+        <button class="loon-button" type="button" data-save="1800">
+          <span data-loon-when="rest">Save (slow)</span>
+          <span data-loon-when="working"><span class="loon-wait" aria-hidden="true"></span>Saving…</span>
+          <span data-loon-when="done">Saved</span>
+          <span data-loon-when="failed">Not saved</span>
+        </button>
+        <button class="loon-button" type="button" data-save="1200" data-fail>
+          <span data-loon-when="rest">Save (fails)</span>
+          <span data-loon-when="working"><span class="loon-wait" aria-hidden="true"></span>Saving…</span>
+          <span data-loon-when="done">Saved</span>
+          <span data-loon-when="failed">Not saved</span>
+        </button>
+        <button class="loon-button" type="button" disabled aria-describedby="why"><span data-loon-when="rest">Send report</span></button>
+      </div>
+      <p class="loon-result" id="save-result" role="status"></p>
+      <p class="hint" id="why">Send report is unavailable until a destination is connected.</p>
+    </section>
+
+    <section aria-labelledby="r3">
+      <h2 id="r3">Rule 3: past half a second, comfort the wait</h2>
+      <p>Pick a wait. Nothing shows under 0.3 s. After that the region says more the longer it runs.</p>
+      <div class="row" id="waits">
+        <button class="loon-button" type="button" data-wait="250"><span data-loon-when="rest">0.25 s</span></button>
+        <button class="loon-button" type="button" data-wait="1500"><span data-loon-when="rest">1.5 s</span></button>
+        <button class="loon-button" type="button" data-wait="6000"><span data-loon-when="rest">6 s</span></button>
+        <button class="loon-button" type="button" data-wait="20000"><span data-loon-when="rest">20 s</span></button>
+        <button class="loon-button" type="button" data-wait="75000"><span data-loon-when="rest">75 s</span></button>
+        <button class="loon-button" type="button" data-wait="75000" data-loon-expect="release"><span data-loon-when="rest">75 s, known to be long</span></button>
+      </div>
+      <div class="panel" id="ledger">
+        <img class="loon-wait on-light" data-loon-after="comfort" src="../assets/motion/loon-working.svg" alt="">
+        <img class="loon-wait on-dark" data-loon-after="comfort" src="../assets/motion/loon-working-reversed.svg" alt="">
+        <p data-loon-after="explain" role="status">Reading the observation ledger…</p>
+        <p data-loon-after="measure"><span id="elapsed">0 s</span> so far. <button class="loon-button" id="cancel" type="button"><span data-loon-when="rest">Stop</span></button></p>
+        <p data-loon-after="release">You can leave this page. The result is kept, and it will be here when you come back.</p>
+        <p class="loon-result" id="wait-result" role="status">Nothing loaded yet.</p>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

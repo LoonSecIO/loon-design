@@ -1,6 +1,6 @@
 # Interface foundations
 
-These are shared rules for implementation, not a shipped component library.
+These are shared rules for implementation, not a shipped component library. The theory behind them is [simple first, with a path to complexity](principles.md), and [patterns](patterns.md) records how products already keep its three rules.
 
 ## Components to establish first
 

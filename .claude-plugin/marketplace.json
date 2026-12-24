@@ -1,0 +1,12 @@
+{
+  "name": "loonsec",
+  "owner": { "name": "LoonSec" },
+  "description": "LoonSec's design foundations, as a Claude Code plugin.",
+  "plugins": [
+    {
+      "name": "loon-design",
+      "source": "./",
+      "description": "Critique an interface against LoonSec's design principles: simple first with a path to complexity, four choices then an answer, every button answers, waits past half a second are comforted."
+    }
+  ]
+}
