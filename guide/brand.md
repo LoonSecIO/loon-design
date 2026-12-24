@@ -82,7 +82,8 @@ When the work has a count, show the count. The small loon swims along a waterlin
 
 ```html
 <div class="loon-swim" role="progressbar" aria-label="Importing Macs"
-     aria-valuemin="0" aria-valuemax="14000" aria-valuenow="5880" style="--done: 0.42">
+     aria-valuemin="0" aria-valuemax="14000" aria-valuenow="5880"
+     style="--done: 0.42">
   <img src="loon-working-small.svg" alt="">
 </div>
 <p>5,880 of 14,000 Macs imported</p>
@@ -93,8 +94,10 @@ When the work has a count, show the count. The small loon swims along a waterlin
   position: relative;
   height: 28px;
   background:
-    linear-gradient(var(--loon-action), var(--loon-action)) 0 100% / calc(var(--done) * 100%) 3px no-repeat,
-    linear-gradient(var(--loon-border), var(--loon-border)) 0 100% / 100% 1px no-repeat;
+    linear-gradient(var(--loon-action), var(--loon-action))
+      0 100% / calc(var(--done) * 100%) 3px no-repeat,
+    linear-gradient(var(--loon-border), var(--loon-border))
+      0 100% / 100% 1px no-repeat;
 }
 .loon-swim img {
   position: absolute;

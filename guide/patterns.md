@@ -13,7 +13,9 @@ One label per state, stacked in the same cell. The button is as wide as its wide
 ```html
 <button class="loon-button" type="button" id="save">
   <span data-loon-when="rest">Save</span>
-  <span data-loon-when="working"><span class="loon-wait" aria-hidden="true"></span>Saving…</span>
+  <span data-loon-when="working">
+    <span class="loon-wait" aria-hidden="true"></span>Saving…
+  </span>
   <span data-loon-when="done">Saved</span>
   <span data-loon-when="failed">Not saved</span>
 </button>
@@ -22,7 +24,8 @@ One label per state, stacked in the same cell. The button is as wide as its wide
 
 ```js
 import { answer } from './feedback.js';
-save.addEventListener('click', () => answer(save, saveSettings, { result: saveResult }));
+save.addEventListener('click', () =>
+  answer(save, saveSettings, { result: saveResult }));
 ```
 
 - **Busy, not disabled.** A working button carries `aria-busy` and `aria-disabled` and keeps focus. The `disabled` attribute would drop focus to the page. LoonInspect does this.
@@ -51,9 +54,13 @@ Put every rung inside the region that waits and mark the region `aria-busy="true
 
 ```html
 <div id="ledger">
-  <img class="loon-wait" data-loon-after="comfort" src="loon-working.svg" alt="">
+  <img class="loon-wait" data-loon-after="comfort"
+       src="loon-working.svg" alt="">
   <p data-loon-after="explain" role="status">Reading the observation ledger…</p>
-  <p data-loon-after="measure">5,880 of 14,000 Macs. <button class="loon-button" type="button">…Stop…</button></p>
+  <p data-loon-after="measure">
+    5,880 of 14,000 Macs.
+    <button class="loon-button" type="button">Stop</button>
+  </p>
   <p data-loon-after="release">You can leave this page. The result is kept.</p>
 </div>
 ```

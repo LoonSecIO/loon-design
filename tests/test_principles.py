@@ -49,6 +49,18 @@ class Principles(unittest.TestCase):
             for target in re.findall(r'\]\((?!https?:|mailto:|#)([^)#]+)', page.read_text()):
                 self.assertTrue((page.parent / target).exists(), f'{page.relative_to(ROOT)} links to {target}')
 
+    def test_code_samples_stay_narrow(self):
+        # A long line in a sample pushes the page that publishes the guide sideways:
+        # /brand/ on loonsec.io scrolled 44 px at 1024 px wide over a 108-character line.
+        for page in sorted((ROOT / 'guide').glob('*.md')):
+            inside = False
+            for number, line in enumerate(page.read_text().splitlines(), 1):
+                if line.startswith('```'):
+                    inside = not inside
+                elif inside:
+                    self.assertLessEqual(len(line), 80, f'{page.name}:{number}')
+            self.assertFalse(inside, f'{page.name} leaves a code block open')
+
     def test_generated_outputs_carry_the_new_tokens(self):
         build = runpy.run_path(str(ROOT / 'tools/build.py'))
         css, swift = build['css'](TOKENS), build['swift'](TOKENS)

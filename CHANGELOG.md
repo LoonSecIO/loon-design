@@ -10,6 +10,7 @@
 - Add the `ui-critique` skill, the `ui-critic` subagent and a Claude Code plugin manifest, so any repository can install the critique. Its probe counts choices, checks pressed and focus styles, measures contrast through dimmed ancestors, and times waits.
 - The working loon now shows between 300 ms and 500 ms, to agree with the wait rule.
 - Tests hold the guide, the skill, the probe and the patterns to the tokens.
+- Keep code samples in the guide to 80 characters a line. A 108-character line in the swimming-loon sample pushed `/brand/` on loonsec.io sideways.
 
 ## 0.3.0
 
